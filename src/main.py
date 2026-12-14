@@ -1,6 +1,8 @@
 import os
 import shutil
 
+from generate_page import generate_page
+
 
 def copy_files_recursive(source_dir, dest_dir):
     if not os.path.exists(dest_dir):
@@ -33,7 +35,15 @@ def main():
     print("Copying static files...")
     copy_files_recursive(source_dir, dest_dir)
 
-    print("Static files copied successfully!")
+    print("Generating website...")
+
+    generate_page(
+        "./content/index.md",
+        "./template.html",
+        "./public/index.html"
+    )
+
+    print("Website generated successfully!")
 
 
 if __name__ == "__main__":
