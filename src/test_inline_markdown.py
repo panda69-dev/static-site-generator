@@ -1,7 +1,7 @@
 import unittest
 
 from textnode import TextNode, TextType
-from inline_markdown import split_nodes_delimiter
+from inline_markdown import split_nodes_delimiter, extract_markdown_images, extract_markdown_links
 
 
 class TestSplitNodesDelimiter(unittest.TestCase):
@@ -140,6 +140,15 @@ class TestSplitNodesDelimiter(unittest.TestCase):
             ]
         )
 
+class TestExtractMarkdownImages(unittest.TestCase):
+
+    def test_extract_markdown_images(self):
+        text = "This is an ![image](image.png)"
+
+        self.assertEqual(
+            extract_markdown_images(text),
+            [("image", "image.png")]
+        )
 
 if __name__ == "__main__":
     unittest.main()
