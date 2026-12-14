@@ -1,13 +1,40 @@
-from textnode import TextNode, TextType
+import os
+import shutil
+
+
+def copy_files_recursive(source_dir, dest_dir):
+    if not os.path.exists(dest_dir):
+        os.mkdir(dest_dir)
+
+    for filename in os.listdir(source_dir):
+        source_path = os.path.join(source_dir, filename)
+        dest_path = os.path.join(dest_dir, filename)
+
+        print(f"Copying: {source_path} -> {dest_path}")
+
+        if os.path.isfile(source_path):
+            shutil.copy(source_path, dest_path)
+        else:
+            copy_files_recursive(source_path, dest_path)
 
 
 def main():
-    node = TextNode(
-        "This is some anchor text",
-        TextType.LINK,
-        "https://www.boot.dev"
-    )
-    print(node)
+    source_dir = "./static"
+    dest_dir = "./public"
+
+    if not os.path.isdir(source_dir):
+        raise ValueError("Static directory does not exist")
+
+    print("Deleting public directory...")
+
+    if os.path.exists(dest_dir):
+        shutil.rmtree(dest_dir)
+
+    print("Copying static files...")
+    copy_files_recursive(source_dir, dest_dir)
+
+    print("Static files copied successfully!")
 
 
-main()
+if __name__ == "__main__":
+    main()
