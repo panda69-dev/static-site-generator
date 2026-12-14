@@ -38,3 +38,24 @@ def generate_page(from_path, template_path, dest_path):
 
     with open(dest_path, "w", encoding="utf-8") as file:
         file.write(full_html)
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for filename in os.listdir(dir_path_content):
+        source_path = os.path.join(dir_path_content, filename)
+        dest_path = os.path.join(dest_dir_path, filename)
+
+        if os.path.isfile(source_path):
+            if filename.endswith(".md"):
+                html_path = os.path.splitext(dest_path)[0] + ".html"
+
+                generate_page(
+                    source_path,
+                    template_path,
+                    html_path
+                )
+        else:
+            generate_pages_recursive(
+                source_path,
+                template_path,
+                dest_path
+            )
