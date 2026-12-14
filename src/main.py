@@ -1,5 +1,6 @@
 import os
 import shutil
+import sys
 
 from generate_page import generate_pages_recursive
 
@@ -21,13 +22,15 @@ def copy_files_recursive(source_dir, dest_dir):
 
 
 def main():
+    basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
+
     source_dir = "./static"
-    dest_dir = "./public"
+    dest_dir = "./docs"
 
     if not os.path.isdir(source_dir):
         raise ValueError("Static directory does not exist")
 
-    print("Deleting public directory...")
+    print("Deleting docs directory...")
 
     if os.path.exists(dest_dir):
         shutil.rmtree(dest_dir)
@@ -40,7 +43,8 @@ def main():
     generate_pages_recursive(
         "./content",
         "./template.html",
-        "./public"
+        "./docs",
+        basepath,
     )
 
     print("Website generated successfully!")
