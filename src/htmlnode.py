@@ -29,7 +29,7 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, None, props)
 
     def to_html(self):
-        if self.tag == "img" and self.value is None:
+        if self.tag == "img":
             return f"<{self.tag}{self.props_to_html()}>"
 
         if self.value is None:
