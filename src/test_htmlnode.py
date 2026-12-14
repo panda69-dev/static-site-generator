@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode, LeafNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 
 
 class TestHTMLNode(unittest.TestCase):
@@ -100,5 +100,58 @@ class TestLeafNode(unittest.TestCase):
             '<a href="https://www.google.com" target="_blank">Google</a>',
         )
 
+class TestParentNode(unittest.TestCase):
+    def test_to_html_with_children(self):
+        child = LeafNode("span", "child")
+        parent = ParentNode("div", [child])
+
+        self.assertEqual(
+            parent.to_html(),
+            "<div><span>child</span></div>"
+        )
+    def test_to_html_with_grandchildren(self):
+        grandchild = LeafNode("b", "grandchild")
+        child = ParentNode("span", [grandchild])
+        parent = ParentNode("div", [child])
+
+        self.assertEqual(
+            parent.to_html(),
+            "<div><span><b>grandchild</b></span></div>"
+        )
+    def test_multiple_children(self):
+        parent = ParentNode("p", [
+            LeafNode("b", "Bold"),
+            LeafNode(None, " Normal "),
+            LeafNode("i", "Italic"),
+        ])
+
+        self.assertEqual(
+            parent.to_html(),
+            "<p><b>Bold</b> Normal <i>Italic</i></p>"
+        )
+    def test_missing_tag(self):
+        parent = ParentNode(None, [
+            LeafNode("b", "text")
+        ])
+        with self.assertRaises(ValueError):
+            parent.to_html()
+    def test_missing_children(self):
+        parent = ParentNode("div", None)
+        with self.assertRaises(ValueError):
+            parent.to_html()
+    def test_empty_children(self):
+        parent = ParentNode("div", [])
+        self.assertEqual(parent.to_html(), "<div></div>")
+    def test_with_props(self):
+        parent = ParentNode(
+            "div",
+            [LeafNode("p", "Hello")],
+            {"class": "container"}
+        )
+        self.assertEqual(
+            parent.to_html(),
+            '<div class="container"><p>Hello</p></div>'
+        )
+        
 if __name__ == "__main__":
     unittest.main()
